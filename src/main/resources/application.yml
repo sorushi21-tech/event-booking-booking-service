@@ -1,0 +1,28 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: event-booking-booking-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/event_booking_bookings}
+
+app:
+  event-booking-user-service:
+    base-url: ${EVENT_BOOKING_USER_SERVICE_BASE_URL:${USER_SERVICE_BASE_URL:http://localhost:8081}}
+    timeout: ${EVENT_BOOKING_USER_SERVICE_TIMEOUT:${USER_SERVICE_TIMEOUT:3s}}
+  event-booking-event-service:
+    base-url: ${EVENT_BOOKING_EVENT_SERVICE_BASE_URL:${EVENT_SERVICE_BASE_URL:http://localhost:8082}}
+    timeout: ${EVENT_BOOKING_EVENT_SERVICE_TIMEOUT:${EVENT_SERVICE_TIMEOUT:5s}}
+  cors:
+    allowed-origin: ${EVENT_BOOKING_WEB_APP_URL:${FRONTEND_URL:http://localhost:5173}}
+
+logging:
+  level:
+    root: INFO
+    com.eventbooking.bookingservice: DEBUG
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+    org.mongodb.driver.protocol.command: DEBUG
